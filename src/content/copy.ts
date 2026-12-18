@@ -330,12 +330,12 @@ export const privacy = {
   metaTitle: "Privacy Policy | Karen Knab, LMFT",
   metaDescription: "How Karen Knab, LMFT handles the information you send through this website.",
   heading: "Privacy policy",
-  updated: "October 2026",
+  updated: "December 2026",
   sections: [
     {
       heading: "What I collect",
       body: [
-        "If you use the contact form, I receive your name, your email address, and the note you write. That is all. This site has no accounts, no analytics, no advertising trackers, and no tracking cookies.",
+        "If you use the contact form, I receive your name, your email address, and the note you write. That is all. This site has no accounts and no advertising trackers.",
       ],
     },
     {
@@ -348,6 +348,12 @@ export const privacy = {
       heading: "How it travels and where it lives",
       body: [
         "Your note is sent from this website to my email through Google's email systems. This site does not store form submissions in a database. A copy of your message stays in my email inbox, like any other email, until I delete it. The site is hosted on Vercel, which processes basic technical data such as IP addresses to deliver pages and protect against abuse.",
+      ],
+    },
+    {
+      heading: "Site statistics",
+      body: [
+        "This site uses Vercel Web Analytics to count visits. It records the page you viewed, the site that sent you, your approximate location, and your browser and device type. It also counts which buttons and links are used, such as the button to request a call. It never records what you type into the form. It does not use third-party cookies, does not follow you across other websites, and does not identify you personally. I use these numbers only to see how the site is used.",
       ],
     },
     {

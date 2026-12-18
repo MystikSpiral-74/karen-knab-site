@@ -41,7 +41,7 @@ npm run build    # static build check
 - The introductory call is stated as free, 20 minutes. Confirm it is free in Calendly.
 - "How I work" section (family systems, emotional intelligence, trauma-informed practice) confirmed by Brian as core to Karen. Karen to review the East Coast candor / Midwest tact line and add any specific training or modality.
 - Confirm the "private-pay keeps care out of insurance" and "confidential within legal limits" FAQ wording.
-- Privacy policy page still needed. Vercel Web Analytics (cookieless) is installed; no ad pixels. The privacy copy in `copy.ts` still says "no analytics" and needs Karen's rewording.
+- Privacy policy page still needed. Vercel Web Analytics is installed; no ad pixels. The privacy policy discloses it under "Site statistics".
 
 ## Contact form and booking mode
 
