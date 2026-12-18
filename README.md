@@ -14,7 +14,7 @@ npm run build    # static build check
 ```
 
 ## Review aids
-- Headline options: `/?h=1`, `/?h=2`, `/?h=3`. With no parameter the page shows option 3 (`defaultHeroIndex` in `copy.ts`). The canonical tag points to the root, so variants are not separate pages. There is no analytics, so the variants are for sharing preferences, not measuring.
+- Headline options: `/?h=1`, `/?h=2`, `/?h=3`. With no parameter the page shows option 3 (`defaultHeroIndex` in `copy.ts`). The canonical tag points to the root, so variants are not separate pages. Analytics does not record which variant a visitor saw, so the variants are for sharing preferences, not measuring.
   1. You're the one everyone relies on. Who do you rely on?
   2. Successful on paper. Overwhelmed in private.
   3. You can handle everything. That's part of the problem.
@@ -41,7 +41,7 @@ npm run build    # static build check
 - The introductory call is stated as free, 20 minutes. Confirm it is free in Calendly.
 - "How I work" section (family systems, emotional intelligence, trauma-informed practice) confirmed by Brian as core to Karen. Karen to review the East Coast candor / Midwest tact line and add any specific training or modality.
 - Confirm the "private-pay keeps care out of insurance" and "confidential within legal limits" FAQ wording.
-- Privacy policy page still needed. No analytics or ad pixels are installed.
+- Privacy policy page still needed. Vercel Web Analytics (cookieless) is installed; no ad pixels. The privacy copy in `copy.ts` still says "no analytics" and needs Karen's rewording.
 
 ## Contact form and booking mode
 
@@ -53,6 +53,23 @@ By default every "request a call" button goes to Karen's Calendly page (new tab)
 - Spam defenses: honeypot field, minimum time on page, validation, in-memory rate limits (per IP and global). They reset when the server restarts.
 - Swapping email vendors later (for example Resend) only means changing `src/lib/inquiry.ts`.
 - If the form is turned back on, Karen should review `/privacy` (state boards, HIPAA status) and confirm the "two business days" promise and how long she keeps inquiry emails. Copy lives in `src/content/copy.ts` (`contact`, `privacy`, `replyWindow`).
+
+## Analytics
+
+Vercel Web Analytics (`<Analytics />` in `src/app/layout.tsx`) records page views. Custom events need a Pro or Enterprise Vercel plan (Hobby records none). Pro keeps at most 2 properties per event.
+
+All events go through `trackEvent()` in `src/lib/analytics.ts`, never `track()` directly. Its types list every allowed event and value, and the build fails if an event gets a third property. Property values are fixed slugs only: never names, emails or anything a visitor types.
+
+| Event | Fires when | Properties |
+|---|---|---|
+| `cta_click` | Any "introductory call" button is clicked | `location`: `header` \| `hero` \| `how` \| `closing`; `destination`: `calendly` \| `contact_form` |
+| `outbound_click` | A footer link is clicked | `target`: `psychology_today` \| `linkedin` \| `license_va` \| `license_ny` \| `license_mn` \| `email`; `page`: `home` \| `contact` \| `privacy` \| `other` |
+| `contact_form_result` | The contact form returns (form mode only) | `result`: `sent` \| `invalid` \| `too_fast` \| `rate_limited` \| `error`; `from`: the CTA `location`, or `direct` |
+
+- In form mode, CTA links go to `/contact?from=<location>` so a form result can be tied to the button that led there.
+- Bots caught by the honeypot get a fake success, so a few `sent` events may be bots. Compare against Karen's inbox.
+- To test: run `npm run dev`. In development no events are sent. Each one is logged to the browser console as `[Vercel Web Analytics] [event] <name>`.
+- New license: give it an `analyticsId` in `copy.ts` and add that slug to `OutboundTarget`.
 
 ## Deploy
 Push to GitHub (Vercel deploys automatically), then attach karenknab.com. `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_CALENDLY_URL` are optional overrides.

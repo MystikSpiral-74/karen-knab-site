@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { sendContact } from "@/app/contact/actions";
 import type { ContactState } from "@/lib/contactTypes";
 import { contact } from "@/content/copy";
+import { ctaFromSearch, trackEvent, type FormResult } from "@/lib/analytics";
 import { ctaBase, ctaStyles } from "./ctaStyles";
 
 const field =
@@ -18,6 +19,10 @@ export function ContactForm() {
   useEffect(() => {
     if (tRef.current) tRef.current.value = String(Date.now());
     if (state.status === "success") doneRef.current?.focus();
+    if (state.status !== "idle") {
+      // Only the outcome and the button that led here. Never what the visitor typed.
+      trackEvent("contact_form_result", { result: formResult(state), from: ctaFromSearch(window.location.search) });
+    }
   }, [state]);
 
   if (state.status === "success") {
@@ -99,4 +104,12 @@ export function ContactForm() {
       </button>
     </form>
   );
+}
+
+function formResult(state: Exclude<ContactState, { status: "idle" }>): FormResult {
+  if (state.status === "success") return "sent";
+  if (state.fieldErrors && Object.keys(state.fieldErrors).length) return "invalid";
+  if (state.message === contact.errorTooFast) return "too_fast";
+  if (state.message === contact.errorRateLimit) return "rate_limited";
+  return "error";
 }

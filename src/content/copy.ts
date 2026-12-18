@@ -270,14 +270,17 @@ export const footer = {
   // Each license links to that state's public verification tool.
   licenses: [
     {
+      analyticsId: "license_va" as const,
       label: "Virginia LMFT #0717002740",
       verifyHref: "https://dhp.virginiainteractive.org/lookup/index",
     },
     {
+      analyticsId: "license_ny" as const,
       label: "New York LMFT #001354",
       verifyHref: "https://eservices.nysed.gov/professions/verification-search",
     },
     {
+      analyticsId: "license_mn" as const,
       label: "Minnesota LMFT #4571",
       verifyHref: "https://mft.hlb.state.mn.us/#/services/onlineLicenseSearch",
     },

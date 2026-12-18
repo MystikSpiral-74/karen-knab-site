@@ -84,7 +84,7 @@ export default function Home() {
               <Eyebrow light>{site.descriptor}</Eyebrow>
               <HeroCopy />
               <div className="mt-9 flex flex-col items-start gap-3">
-                <CtaButton variant="light" />
+                <CtaButton location="hero" variant="light" />
                 <p className="text-sm text-linen/70">{site.ctaNote}</p>
               </div>
             </div>
@@ -233,7 +233,7 @@ export default function Home() {
               ))}
             </ol>
             <div className="mt-14 flex flex-col items-start gap-3">
-              <CtaButton />
+              <CtaButton location="how" />
               <p className="text-sm text-sage">{site.ctaNote}</p>
             </div>
           </div>
@@ -322,7 +322,7 @@ export default function Home() {
               {closing.body}
             </p>
             <div className="mt-9 flex flex-col items-center gap-3">
-              <CtaButton variant="light" />
+              <CtaButton location="closing" variant="light" />
               <p className="text-sm text-linen/70">{site.ctaNote}</p>
             </div>
           </div>

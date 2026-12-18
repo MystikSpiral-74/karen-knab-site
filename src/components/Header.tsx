@@ -20,7 +20,7 @@ export function Header({ showCta = true }: { showCta?: boolean }) {
           ))}
         </nav>
         {showCta && (
-          <CtaButton label={site.headerCtaLabel} variant="outline" className="shrink-0 whitespace-nowrap !gap-2 !px-4 !py-2.5 !text-xs !tracking-[0.14em] max-sm:[&>span]:hidden sm:!gap-3 sm:!px-5 sm:!tracking-[0.2em] xl:!tracking-[0.16em]" />
+          <CtaButton location="header" label={site.headerCtaLabel} variant="outline" className="shrink-0 whitespace-nowrap !gap-2 !px-4 !py-2.5 !text-xs !tracking-[0.14em] max-sm:[&>span]:hidden sm:!gap-3 sm:!px-5 sm:!tracking-[0.2em] xl:!tracking-[0.16em]" />
         )}
       </div>
     </header>
