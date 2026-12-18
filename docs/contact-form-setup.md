@@ -14,13 +14,13 @@ The site's server posts each inquiry to a small Google Apps Script in Karen's Go
 2. Submit a live test on /contact and confirm it reaches Karen.
 
 ## Turning the contact form on (and back off)
-The site defaults to Calendly: every "request a call" button opens Karen's Calendly page. The contact form exists but is dormant: in Calendly mode `/contact` and `/privacy` return a not-found page and the form handler refuses to send anything.
+The site defaults to Calendly: every "request a call" button opens Karen's Calendly page. The contact form exists but is dormant: in Calendly mode `/contact` returns a not-found page and the form handler refuses to send anything. `/privacy` is live in both modes and switches to its form wording.
 
 To switch the buttons to the form:
 1. Make sure Karen's script is deployed and `CONTACT_WEBHOOK_URL` and `CONTACT_WEBHOOK_SECRET` in Vercel point at it (not a practice deployment). Do one live test first.
 2. In Vercel, add `NEXT_PUBLIC_BOOKING_MODE` with the value `form` (lowercase, exactly).
 3. Redeploy. This value is built into the site, so changing it does nothing until a new deployment. In Vercel go to Deployments, open the latest one's menu, choose Redeploy, and turn off "use existing build cache".
-4. Check the buttons go to `/contact`, the footer shows Contact and Privacy links, and submit one test message.
+4. Check the buttons go to `/contact`, the footer shows the Contact link next to Privacy, and submit one test message.
 
 To go back to Calendly: delete the variable (or set it to anything other than `form`) and redeploy. Any other value, a blank or a typo falls back to Calendly on purpose.
 

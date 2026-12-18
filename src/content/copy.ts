@@ -289,11 +289,14 @@ export const footer = {
     "If you are in crisis or need immediate help, call or text 988, or go to your nearest emergency room. Requesting an introductory call is not an emergency service.",
     "If you are in crisis or need immediate help, call or text 988, or go to your nearest emergency room. Scheduling an introductory call is not an emergency service.",
   ),
-  // The contact form and privacy pages are dormant in Calendly mode, so no links to them.
+  // The contact page is dormant in Calendly mode, so it is linked only in form mode.
+  // The privacy policy is live and linked in both modes.
   links: byMode([
     { label: "Contact", href: "/contact" },
     { label: "Privacy policy", href: "/privacy" },
-  ], [] as { label: string; href: string }[]),
+  ], [
+    { label: "Privacy policy", href: "/privacy" },
+  ]),
 };
 
 export const contact = {
@@ -326,55 +329,106 @@ export const contact = {
     "If you are in crisis or need immediate help, call or text 988, or go to your nearest emergency room.",
 };
 
+// The policy is live in both booking modes. Sections that describe the contact form have a
+// Calendly-mode version; the rest are shared. Karen should review the Calendly-mode wording.
+type PolicySection = { heading: string; body: string[] };
+const policyHowUsed: PolicySection = {
+  heading: "How it is used",
+  body: [
+    "I use what you send only to reply to you and to establish a professional relationship with you. I do not sell it, rent it, or share it with anyone else, and I do not use it for marketing or advertising.",
+  ],
+};
+const policySiteStatistics: PolicySection = {
+  heading: "Site statistics",
+  body: [
+    "This site uses Vercel Web Analytics to count visits. It records the page you viewed, the site that sent you, your approximate location, and your browser and device type. It also counts which buttons and links are used, such as the button to request a call. It never records what you type into the form. It does not use third-party cookies, does not follow you across other websites, and does not identify you personally. I use these numbers only to see how the site is used.",
+  ],
+};
+const policyQuestions: PolicySection = {
+  heading: "Questions",
+  body: [`Write to ${site.email}.`],
+};
+
 export const privacy = {
   metaTitle: "Privacy Policy | Karen Knab, LMFT",
-  metaDescription: "How Karen Knab, LMFT handles the information you send through this website.",
+  metaDescription: byMode(
+    "How Karen Knab, LMFT handles the information you send through this website.",
+    "How Karen Knab, LMFT handles information from this website and from booking an introductory call.",
+  ),
   heading: "Privacy policy",
   updated: "December 2026",
-  sections: [
-    {
-      heading: "What I collect",
-      body: [
-        "If you use the contact form, I receive your name, your email address, and the note you write. That is all. This site has no accounts and no advertising trackers.",
-      ],
-    },
-    {
-      heading: "How it is used",
-      body: [
-        "I use what you send only to reply to you and to establish a professional relationship with you. I do not sell it, rent it, or share it with anyone else, and I do not use it for marketing or advertising.",
-      ],
-    },
-    {
-      heading: "How it travels and where it lives",
-      body: [
-        "Your note is sent from this website to my email through Google's email systems. This site does not store form submissions in a database. A copy of your message stays in my email inbox, like any other email, until I delete it. The site is hosted on Vercel, which processes basic technical data such as IP addresses to deliver pages and protect against abuse.",
-      ],
-    },
-    {
-      heading: "Site statistics",
-      body: [
-        "This site uses Vercel Web Analytics to count visits. It records the page you viewed, the site that sent you, your approximate location, and your browser and device type. It also counts which buttons and links are used, such as the button to request a call. It never records what you type into the form. It does not use third-party cookies, does not follow you across other websites, and does not identify you personally. I use these numbers only to see how the site is used.",
-      ],
-    },
-    {
-      heading: "Please keep it brief",
-      body: [
-        "Email and web forms are not secure places for private health information. Please do not include medical or other sensitive details in your note. We can talk about those once we are in touch through appropriate channels.",
-      ],
-    },
-    {
-      heading: "Deleting your message",
-      body: [`To have your message deleted, email ${site.email} and I will remove it.`],
-    },
-    {
-      heading: "Other sites",
-      body: [
-        "This site links to outside pages, such as LinkedIn and state license verification tools. Those sites have their own privacy practices.",
-      ],
-    },
-    {
-      heading: "Questions",
-      body: [`Write to ${site.email}.`],
-    },
-  ],
+  sections: byMode<PolicySection[]>(
+    [
+      {
+        heading: "What I collect",
+        body: [
+          "If you use the contact form, I receive your name, your email address, and the note you write. That is all. This site has no accounts and no advertising trackers.",
+        ],
+      },
+      policyHowUsed,
+      {
+        heading: "How it travels and where it lives",
+        body: [
+          "Your note is sent from this website to my email through Google's email systems. This site does not store form submissions in a database. A copy of your message stays in my email inbox, like any other email, until I delete it. The site is hosted on Vercel, which processes basic technical data such as IP addresses to deliver pages and protect against abuse.",
+        ],
+      },
+      policySiteStatistics,
+      {
+        heading: "Please keep it brief",
+        body: [
+          "Email and web forms are not secure places for private health information. Please do not include medical or other sensitive details in your note. We can talk about those once we are in touch through appropriate channels.",
+        ],
+      },
+      {
+        heading: "Deleting your message",
+        body: [`To have your message deleted, email ${site.email} and I will remove it.`],
+      },
+      {
+        heading: "Other sites",
+        body: [
+          "This site links to outside pages, such as LinkedIn and state license verification tools. Those sites have their own privacy practices.",
+        ],
+      },
+      policyQuestions,
+    ],
+    [
+      {
+        heading: "What I collect",
+        body: [
+          "This site has no contact form, no accounts and no advertising trackers. It does not ask you for any personal information.",
+        ],
+      },
+      {
+        heading: "Booking a call",
+        body: [
+          "To schedule an introductory call, you book directly on Calendly, a separate scheduling service. The details you enter there, such as your name and email address, go to Calendly and to me so that we can hold the call. Calendly handles that information under its own privacy policy.",
+        ],
+      },
+      policyHowUsed,
+      {
+        heading: "Hosting",
+        body: [
+          "The site is hosted on Vercel, which processes basic technical data such as IP addresses to deliver pages and protect against abuse.",
+        ],
+      },
+      policySiteStatistics,
+      {
+        heading: "Please keep it brief",
+        body: [
+          "Email and online scheduling are not secure places for private health information. Please do not include medical or other sensitive details when you book a call or email me. We can talk about those once we are in touch through appropriate channels.",
+        ],
+      },
+      {
+        heading: "Deleting your information",
+        body: [`To have your booking details or emails deleted, email ${site.email} and I will remove them.`],
+      },
+      {
+        heading: "Other sites",
+        body: [
+          "This site links to outside pages, such as Calendly, Psychology Today, LinkedIn and state license verification tools. Those sites have their own privacy practices.",
+        ],
+      },
+      policyQuestions,
+    ],
+  ),
 };

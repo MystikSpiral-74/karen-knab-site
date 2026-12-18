@@ -1,20 +1,17 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { privacy, site } from "@/content/copy";
+import { privacy } from "@/content/copy";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: privacy.metaTitle,
   description: privacy.metaDescription,
-  // Dormant page: reachable by address, hidden from search engines.
+  // Live in both booking modes and linked from the footer, but kept out of search results.
   robots: { index: false, follow: false },
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
-  // This policy describes the contact form, so it is dormant together with it.
-  if (site.bookingMode !== "form") notFound();
   return (
     <>
       <Header />

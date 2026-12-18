@@ -28,7 +28,7 @@ npm run build    # static build check
 4. **Email:** `karen@karenknab.com` comes from the brand board mockup. Confirm it exists.
 5. **Fonts:** Cormorant Garamond is a stand-in for the brand board serif. Confirm or identify the real typeface.
 6. **Favicon and share image:** done (`src/app/icon.*`, `apple-icon.png`, `opengraph-image.jpg`, `twitter-image.jpg`).
-7. **Go live:** set `NEXT_PUBLIC_ALLOW_INDEXING=true`, attach karenknab.com, add a privacy policy page.
+7. **Go live:** set `NEXT_PUBLIC_ALLOW_INDEXING=true`, attach karenknab.com.
 
 ## Compliance and content checks (Karen)
 - Virginia Board of Counseling advertising rules (titles, claims). New York equivalent if applicable.
@@ -41,13 +41,13 @@ npm run build    # static build check
 - The introductory call is stated as free, 20 minutes. Confirm it is free in Calendly.
 - "How I work" section (family systems, emotional intelligence, trauma-informed practice) confirmed by Brian as core to Karen. Karen to review the East Coast candor / Midwest tact line and add any specific training or modality.
 - Confirm the "private-pay keeps care out of insurance" and "confidential within legal limits" FAQ wording.
-- Privacy policy page still needed. Vercel Web Analytics is installed; no ad pixels. The privacy policy discloses it under "Site statistics".
+- Privacy policy (`/privacy`) is live in both booking modes and linked from the footer. Calendly mode has its own wording for the booking sections; Karen should review it. Vercel Web Analytics is disclosed under "Site statistics"; no ad pixels.
 
 ## Contact form and booking mode
 
-By default every "request a call" button goes to Karen's Calendly page (new tab). A contact form is built but dormant. Unless booking mode is `form`, `/contact` and `/privacy` return a not-found page, and the form's server handler refuses to send anything. (Bots found the form while it was merely hidden and triggered emails, so it is now switched off in code, not just unlinked.)
+By default every "request a call" button goes to Karen's Calendly page (new tab). A contact form is built but dormant. Unless booking mode is `form`, `/contact` returns a not-found page and the form's server handler refuses to send anything. `/privacy` is live in both modes, with wording for each. (Bots found the form while it was merely hidden and triggered emails, so it is now switched off in code, not just unlinked.)
 
-- To switch the buttons to the form, set `NEXT_PUBLIC_BOOKING_MODE=form` (lowercase, exactly) in Vercel and redeploy with the build cache off. The value is built into the site, so a redeploy is required. That also restores the footer Contact and Privacy links and the form-specific wording. Any other value falls back to Calendly. Full steps: `docs/contact-form-setup.md`.
+- To switch the buttons to the form, set `NEXT_PUBLIC_BOOKING_MODE=form` (lowercase, exactly) in Vercel and redeploy with the build cache off. The value is built into the site, so a redeploy is required. That also restores the footer Contact link and the form-specific wording, including the form sections of the privacy policy. Any other value falls back to Calendly. Full steps: `docs/contact-form-setup.md`.
 - Transport: a Vercel Server Action posts to a Google Apps Script web app in Karen's Google account, which emails her. Nothing is stored. Script and steps: `docs/contact-form-apps-script.gs` and `docs/contact-form-setup.md`.
 - Vercel env vars for the form: `CONTACT_WEBHOOK_URL` and `CONTACT_WEBHOOK_SECRET` (matches the script's `SHARED_SECRET`). Mark both Sensitive. Without them the form shows an error with Karen's email.
 - Spam defenses: honeypot field, minimum time on page, validation, in-memory rate limits (per IP and global). They reset when the server restarts.
